@@ -97,6 +97,7 @@ footer{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;
 footer img{width:56px;height:auto}
 footer{padding-right:calc(84px + 2*var(--pad))}
 .logo{display:block;position:fixed;right:var(--pad);bottom:14px;width:84px;z-index:15;mix-blend-mode:difference;pointer-events:none}
+.logo{display:flex;align-items:flex-start}.logo img{display:block;height:auto}.logo img:first-child{width:52%}.logo .gear{width:48%;transform-origin:50% 49.5%;will-change:transform}
 
 /* ---------- tablet portrait ---------- */
 @media (min-width:700px){
@@ -171,7 +172,7 @@ footer{padding-right:calc(84px + 2*var(--pad))}
 </style>
 </head>
 <body>
-<img class="logo" src="assets/ooc_white.png" alt="">
+<div class="logo" aria-hidden="true"><img src="assets/ooc_white_globe.png" alt=""><img class="gear" src="assets/ooc_white_gear.png" alt=""></div>
 
 <section id="concept">
   <span class="num">01</span>
@@ -294,6 +295,11 @@ footer{padding-right:calc(84px + 2*var(--pad))}
     document.querySelectorAll('section,#images').forEach(s=>io.observe(s));
   }
 })();
+</script>
+<script>
+(()=>{const g=document.querySelector('.logo .gear');if(!g||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+let t=0;const f=()=>{t=0;g.style.transform='rotate('+(scrollY*0.25)+'deg)'};
+addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(f)},{passive:true});f();})();
 </script>
 </body>
 </html>
