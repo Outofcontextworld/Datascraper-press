@@ -98,6 +98,9 @@ footer img{width:56px;height:auto}
 footer{padding-right:calc(84px + 2*var(--pad))}
 .logo{display:block;position:fixed;right:var(--pad);bottom:14px;width:84px;z-index:15;mix-blend-mode:difference;pointer-events:none}
 .logo{display:flex;align-items:flex-start}.logo img{display:block;height:auto}.logo img:first-child{width:52%}.logo .gear{width:48%;transform-origin:50% 49.5%;will-change:transform}
+@keyframes gearturn{from{transform:rotate(0deg)}to{transform:rotate(var(--gear-turn,1440deg))}}
+@supports (animation-timeline: scroll()){.logo .gear{animation:gearturn linear both;animation-timeline:scroll(root block)}}
+@media (prefers-reduced-motion: reduce){.logo .gear{animation:none!important;transform:none!important}}
 
 /* ---------- tablet portrait ---------- */
 @media (min-width:700px){
@@ -298,8 +301,17 @@ footer{padding-right:calc(84px + 2*var(--pad))}
 </script>
 <script>
 (()=>{const g=document.querySelector('.logo .gear');if(!g||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-let t=0;const f=()=>{t=0;g.style.transform='rotate('+(scrollY*0.25)+'deg)'};
-addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(f)},{passive:true});f();})();
+const R=0.25; /* degrees per pixel of scroll */
+if(window.CSS&&CSS.supports('animation-timeline','scroll()')){
+  /* runs on the compositor: smooth on phones; JS only sets the total turn */
+  const set=()=>g.style.setProperty('--gear-turn',Math.max(0,document.documentElement.scrollHeight-innerHeight)*R+'deg');
+  set();addEventListener('resize',set);addEventListener('load',set);new ResizeObserver(set).observe(document.body);return;}
+/* fallback: eased follow, so sparse scroll events on mobile do not jerk */
+let cur=scrollY*R,run=0;
+const tick=()=>{const tgt=scrollY*R,d=tgt-cur;cur=Math.abs(d)<.05?tgt:cur+d*.18;
+  g.style.transform='rotate('+cur+'deg)';run=cur!==tgt?requestAnimationFrame(tick):0};
+addEventListener('scroll',()=>{if(!run)run=requestAnimationFrame(tick)},{passive:true});
+g.style.transform='rotate('+cur+'deg)';})();
 </script>
 </body>
 </html>
