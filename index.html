@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Datascraper — Outofcontext*</title>
-<meta name="description" content="Datascraper, a modular digital archiver by Outofcontext*, 2026. Data given form: a tower of senses around a single aluminium brain.">
+<meta name="description" content="Datascraper, a modular digital archiver by Outofcontext*, 2027. One outcome of Out of Data, a research on how data meets us.">
 <meta property="og:title" content="Datascraper — Outofcontext*">
 <meta property="og:description" content="A modular digital archiver by Outofcontext*, 2026.">
 <meta property="og:image" content="assets/r_tower.jpg">
@@ -60,6 +60,8 @@ h1{margin:0 0 .45em;font-size:clamp(52px,15vw,96px);line-height:.88;font-weight:
 .band img{width:100%;height:auto}
 /* sound */
 .player{position:relative;background:#000;cursor:pointer}
+.player.film{margin:0}
+.player.film video{aspect-ratio:16/9}
 .player video{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .snd{position:absolute;right:10px;bottom:10px;appearance:none;border:1px solid #fff;background:#000;color:#fff;font:13px Arial,sans-serif;padding:7px 12px;cursor:pointer}
 .snd[aria-pressed="true"]{background:#fff;color:#000}
@@ -176,10 +178,11 @@ footer{padding-right:calc(84px + 2*var(--pad))}
   <h1>Datascraper</h1>
   <div class="txt">
     <p>A modular digital archiver by Outofcontext*, 2027.</p>
+    <p class="ind">Datascraper is one outcome of <i>Out of Data</i> (working title), a wider research by Outofcontext* into how data meets us: how it takes up space, how it sounds, how it lights up, how it reacts to our presence.</p>
     <p class="ind" style="margin-top:1em">Every day we produce and accumulate ever-growing amounts of data. Yet data remains abstract and invisible, hidden behind screens and distant infrastructures.</p>
     <p style="margin:1em 0"><b>Datascraper imagines the reverse process: giving form and physical presence to what is digital.</b></p>
-    <p class="ind">It stands as a working home archive where digital accumulation becomes an architectural phenomenon: growing through modules and communicating by senses.</p>
-    <p class="ind">Technology against crafted, natural materials of its floors, the object questions its own function: it aims to be more of a furniture instead of a device. Data remains its only function; light, sound and the other senses become ways to perceive it.</p>
+    <p class="ind">It stands as a working home archive where digital accumulation becomes an architectural phenomenon: an aluminium brain and stacked storage floors, growing module by module as the archive grows, with light showing the life of the data floor by floor.</p>
+    <p class="ind">Technology against the crafted, natural materials of its floors, the object questions its own function: it aims to be more of a furniture than a device.</p>
     <p class="ind q">Are we ready to have data in our homes?<br>Which shape can data get?</p>
   </div>
 </section>
@@ -207,25 +210,17 @@ footer{padding-right:calc(84px + 2*var(--pad))}
     <p style="color:#e3000f">Safety and repair: fuses 7.5 / 4 / 2 A, lever connectors, standard components.</p>
   </div>
 </section>
-<figure class="full nat"><img src="assets/r_brain2.jpg" alt="The aluminium brain, base with vents and feet" loading="lazy"></figure>
+
 
 <figure class="draw views-d" id="views" style="max-width:900px"><img src="assets/views_tower.png" alt="Dimensioned views of the whole tower: front, side, back and roof plan" loading="lazy"><figcaption class="cap">The tower · front, side, back, roof plan · mm</figcaption></figure>
 <figure class="draw views-d"><img src="assets/views_brain_floor.png" alt="Dimensioned views of the brain and of a storage floor" loading="lazy"><figcaption class="cap">The brain and a floor · front, side, back, plan · mm</figcaption></figure>
 
-<section id="senses">
-  <span class="num">03</span>
-  <div class="txt">
-    <p><strong>Senses:</strong><br><span class="tab"></span>Saving data is the function. Every floor keeps the same function while the senses are the interface. Perception is the only parameter that changes.</p>
-    <p class="ind" style="margin-top:1em">Each sense finds its own material. Together they form a stratified building: wood, felt, resin, ceramic and stone above a single aluminium brain.<br>Each material and each technological feature expresses a different perception.</p>
-    <p class="ind" style="margin-top:1em"><i>Store</i></p><p class="ind"><i>Listen</i></p><p class="ind"><i>See</i></p><p class="ind"><i>Smell</i></p><p class="ind"><i>Touch</i></p>
-  </div>
-  <div class="vis">
-    <img class="senses-img" src="assets/senses.png" alt="The five floors: store, listen, see, smell, touch">
-  </div>
-</section>
+<figure class="player film" id="film-v01"><video id="v01" src="assets/film_v01.mp4" poster="assets/film_v01_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Datascraper, short film"></video><button class="snd" id="snd01" aria-pressed="false">Sound on</button></figure>
+
+
 
 <section id="sound">
-  <span class="num">04</span>
+  <span class="num">03</span>
   <div class="txt">
     <p><strong>Digression:</strong> What does data sound like?</p>
         <p class="ind">The score grows with the tower. In the app, the sound of data becomes a section of its own: listen to the archive live and shape the voice of each floor.</p>
@@ -240,7 +235,7 @@ footer{padding-right:calc(84px + 2*var(--pad))}
 </section>
 
 <section id="app">
-  <span class="num">05</span>
+  <span class="num">04</span>
   <div class="txt list">
     <p class="lead"><strong>The app:</strong><br><span class="tab"></span>your files as a building. A web app on the local network, for any browser <span style="color:#e3000f">(under development)</span>.</p>
     <p class="h">01 Monitor</p>
@@ -276,10 +271,11 @@ footer{padding-right:calc(84px + 2*var(--pad))}
 
 <script>
 (()=>{
+  const wire=(v,b,p)=>{ const set=on=>{v.muted=!on;b.setAttribute('aria-pressed',String(on));b.textContent=on?'Sound off':'Sound on';if(on)v.play().catch(()=>{});};
+    b.addEventListener('click',e=>{e.stopPropagation();set(v.muted);}); p.addEventListener('click',()=>set(v.muted));
+    if('IntersectionObserver' in window) new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)v.play().catch(()=>{});else v.pause();}),{threshold:.15}).observe(v); };
   const v=document.getElementById('vid'), b=document.getElementById('snd'), p=document.getElementById('player');
-  const set=on=>{v.muted=!on;b.setAttribute('aria-pressed',String(on));b.textContent=on?'Sound off':'Sound on';if(on)v.play().catch(()=>{});};
-  b.addEventListener('click',e=>{e.stopPropagation();set(v.muted);});
-  p.addEventListener('click',()=>set(v.muted));
+  wire(v,b,p); wire(document.getElementById('v01'),document.getElementById('snd01'),document.getElementById('film-v01'));
   if('IntersectionObserver' in window){
     new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)v.play().catch(()=>{});else v.pause();}),{threshold:.15}).observe(v);
     const links=[...document.querySelectorAll('.bar nav a')];
