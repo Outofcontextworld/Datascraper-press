@@ -178,7 +178,7 @@ footer{padding-right:calc(84px + 2*var(--pad))}
   <h1>Datascraper</h1>
   <div class="txt">
     <p>A modular digital archiver by Outofcontext*, 2027.</p>
-    <p class="ind"><i>Out of Data</i> (working title) is an ongoing research by Outofcontext* into how data can take part in our everyday lives: quietly, ecologically, without asking for our attention. Datascraper is its first outcome.</p>
+    <p class="ind"><i>Out of Data</i> (working title) is an ongoing research by Outofcontext* asking what it would mean to live with our data, not just store it: to bring it out of the cloud and into the home, with a body, a place and a rhythm close to ours, and care for the energy it consumes. Datascraper is its first outcome.</p>
     <p class="ind" style="margin-top:1em">Every day we produce and accumulate ever-growing amounts of data. Yet data remains abstract and invisible, hidden behind screens and distant infrastructures.</p>
     <p style="margin:1em 0"><b>Datascraper imagines the reverse process: giving form and physical presence to what is digital.</b></p>
     <p class="ind">It stands as a working home archive where digital accumulation becomes an architectural phenomenon: an aluminium brain and stacked storage floors, growing module by module as the archive grows, with light showing the life of the data floor by floor.</p>
@@ -215,7 +215,7 @@ footer{padding-right:calc(84px + 2*var(--pad))}
 <figure class="draw views-d" id="views" style="max-width:900px"><img src="assets/views_tower.png" alt="Dimensioned views of the whole tower: front, side, back and roof plan" loading="lazy"><figcaption class="cap">The tower · front, side, back, roof plan · mm</figcaption></figure>
 <figure class="draw views-d"><img src="assets/views_brain_floor.png" alt="Dimensioned views of the brain and of a storage floor" loading="lazy"><figcaption class="cap">The brain and a floor · front, side, back, plan · mm</figcaption></figure>
 
-<figure class="player film" id="film-v01"><video id="v01" src="assets/film_v01.mp4" poster="assets/film_v01_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Datascraper, short film"></video><button class="snd" id="snd01" aria-pressed="false">Sound on</button></figure>
+<figure class="player film" id="film-v01" style="cursor:auto"><video id="v01" src="assets/film_v01.mp4" poster="assets/film_v01_poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Datascraper, short film"></video></figure>
 
 
 
@@ -275,7 +275,7 @@ footer{padding-right:calc(84px + 2*var(--pad))}
     b.addEventListener('click',e=>{e.stopPropagation();set(v.muted);}); p.addEventListener('click',()=>set(v.muted));
     if('IntersectionObserver' in window) new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)v.play().catch(()=>{});else v.pause();}),{threshold:.15}).observe(v); };
   const v=document.getElementById('vid'), b=document.getElementById('snd'), p=document.getElementById('player');
-  wire(v,b,p); wire(document.getElementById('v01'),document.getElementById('snd01'),document.getElementById('film-v01'));
+  wire(v,b,p);
   if('IntersectionObserver' in window){
     new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)v.play().catch(()=>{});else v.pause();}),{threshold:.15}).observe(v);
     const links=[...document.querySelectorAll('.bar nav a')];
